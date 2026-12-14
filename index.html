@@ -40,6 +40,8 @@
             <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
             <li class="nav-item"><a class="nav-link" href="#activities">Activities</a></li>
+            <li class="nav-item"><a class="nav-link" href="#documents">Documents</a></li>
+            <li class="nav-item"><a class="nav-link" href="#final-project">Final Project</a></li>
             <li class="nav-item"><a class="nav-link" href="#socials">Socials</a></li>
             <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
@@ -178,10 +180,59 @@
             <button class="filter-btn" data-filter="quizzes">Quizzes</button>
             <button class="filter-btn" data-filter="activities">Activities</button>
             <button class="filter-btn" data-filter="midterms">Midterms</button>
-            <button class="filter-btn" data-filter="finals">Finals</button>
           </div>
 
           <div class="row g-3 activity-grid" id="activityGrid"></div>
+        </div>
+      </section>
+
+      <!-- pdf documents -->
+      <section id="documents" class="py-section section-alt">
+        <div class="container">
+          <p class="tag-label">// compiled works</p>
+          <h2 class="section-title">Read it here or take a copy</h2>
+          <p class="section-sub">Our team's final project documentation works, compiled into one PDF.</p>
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <article class="doc-card" data-pdf="assets/documents/documentation-compilation.pdf" data-title="Documentation Works">
+                <div class="doc-icon"><i class="bi bi-journal-richtext"></i></div>
+                <div class="doc-body">
+                  <span class="activity-category">Documentation · PDF</span>
+                  <h3>Final Project Documentation</h3>
+                  <p>Our compiled project and coursework documentation.</p>
+                  <div class="doc-actions">
+                    <button type="button" class="btn btn-outline-accent btn-sm doc-view" disabled><i class="bi bi-eye"></i> View PDF</button>
+                    <a class="btn btn-accent btn-sm doc-download disabled" aria-disabled="true"><i class="bi bi-download"></i> Download PDF</a>
+                  </div>
+                  <small class="doc-note" role="status">Checking file…</small>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- final project -->
+      <section id="final-project" class="py-section">
+        <div class="container">
+          <p class="tag-label">// final project</p>
+          <h2 class="section-title">Restaurant Reservation with Event Registration and Ticketing System</h2>
+          <h2 class="section-title">(Forkful Pasta Bar)</h2>
+          <p class="section-sub">Our final project for DCIT 26 (Application Development and Emerging Technologies): a system for reserving restaurant tables, registering for events, and issuing tickets.</p>
+          <a id="repoLink" class="btn btn-accent disabled" aria-disabled="true"><i class="bi bi-github"></i> GitHub Repository</a>
+          <small class="doc-note" id="repoNote">Repository link coming soon.</small>
+          <div class="row final-papers">
+            <div class="col-md-6 col-lg-4">
+              <h3 class="h4">QA Testing Paperworks</h3>
+              <p class="section-sub">QA evaluation by DIT faculty.</p>
+              <div class="row g-3" id="qaGrid"></div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <h3 class="h4">Final Project Presentation</h3>
+              <p class="section-sub">Our graded presentation sheet.</p>
+              <div class="row g-3" id="presentationGrid"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -238,18 +289,40 @@
 
     <!-- proof modal -->
     <div class="modal fade" id="activityModal" tabindex="-1" aria-labelledby="activityModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
         <div class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title" id="activityModalLabel">Activity</h5>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            <img id="modalImg" src="" alt="Activity proof" class="modal-img" style="display: none;" />
-            <div id="modalPlaceholder" class="modal-placeholder" style="display: none;">
+            <img id="modalImg" alt="Activity proof" class="modal-img" hidden />
+            <div id="modalPlaceholder" class="modal-placeholder" hidden>
               <i class="bi bi-image"></i>
               <span>Proof Not Yet Available</span>
             </div>
+          </div>
+          <div class="modal-footer gallery-nav" id="galleryNav">
+            <button type="button" class="btn btn-outline-accent btn-sm" id="galleryPrev"><i class="bi bi-chevron-left"></i> Previous</button>
+            <span id="galleryCounter" aria-live="polite"></span>
+            <button type="button" class="btn btn-outline-accent btn-sm" id="galleryNext">Next <i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- pdf viewer -->
+    <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl modal-fullscreen-lg-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="pdfModalLabel">Document</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body pdf-body" id="pdfBody"></div>
+          <div class="modal-footer pdf-footer">
+            <span>If the PDF doesn't show on your device, download it instead.</span>
+            <a class="btn btn-accent btn-sm" id="pdfDownload" download><i class="bi bi-download"></i> Download PDF</a>
           </div>
         </div>
       </div>

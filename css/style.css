@@ -653,6 +653,133 @@ img {
 }
 
 /* ===========================================
+   PDF cards + final project
+=========================================== */
+.doc-card {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.doc-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.doc-body h3 {
+  margin: 4px 0 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.doc-body p {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.doc-actions .btn {
+  padding: 7px 14px;
+}
+
+.pdf-thumb img {
+  object-position: top;
+}
+
+.doc-note {
+  display: block;
+  margin-top: 10px;
+  color: var(--text-soft);
+}
+
+#final-project .btn {
+  margin-top: 6px;
+}
+
+/* ===========================================
+   Gallery + PDF viewer
+=========================================== */
+#activityModal .modal-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
+
+#activityModal .modal-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 68vh;
+}
+
+/* Bootstrap's d-flex rules would otherwise override [hidden] */
+#activityModal [hidden] {
+  display: none !important;
+}
+
+.gallery-nav {
+  justify-content: space-between;
+  border-top-color: var(--border);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+}
+
+.pdf-body {
+  height: 75vh;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.pdf-body iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pdf-page {
+  width: calc(100% - 16px);
+  margin: 8px auto;
+  background: #fff;
+}
+
+.pdf-page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pdf-message {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+.pdf-footer {
+  justify-content: space-between;
+  border-top-color: var(--border);
+  color: var(--text-soft);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 991px) {
+  .pdf-body {
+    height: auto;
+  }
+}
+
+/* ===========================================
    Responsive tweaks
 =========================================== */
 @media (max-width: 767px) {
@@ -670,5 +797,26 @@ img {
 
   .activity-card .card-img-full {
     min-height: 160px;
+  }
+}
+
+#qaGrid > div,
+#presentationGrid > div {
+  width: 100%;
+}
+
+.final-papers {
+  margin-top: 64px;    /* space below the GitHub button */
+  row-gap: 48px;       /* space between groups on phones */
+}
+
+#qaGrid,
+#presentationGrid {
+  margin-top: 16px;    /* space between description and card */
+}
+
+@media (min-width: 768px) {
+  .final-papers {
+    --bs-gutter-x: 3rem;    /* space between the two cards */
   }
 }
